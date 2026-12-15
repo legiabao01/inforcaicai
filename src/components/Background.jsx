@@ -1,19 +1,22 @@
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { profileConfig } from '../data/profileConfig.js'
+import { teddySticker, daisySticker, unicornSticker, starSticker, cdPlushSticker, bunnySticker, heartSticker } from '../data/stickers.js'
+
+const DEMO_STICKERS = [
+  { src: '/stickers/pig.png', cls: 'top-[3%] left-[3%] w-24 sm:w-32 rounded-full border-4 border-pink-300 shadow-[0_10px_24px_rgba(255,143,192,0.5)]' },
+  { src: '/stickers/bow.png', cls: 'top-[5%] left-[13%] w-20 sm:w-28' },
+  { src: starSticker, cls: 'top-[6%] right-[19%] w-12 sm:w-16' },
+  { src: unicornSticker, cls: 'top-[2%] right-[7%] w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]' },
+  { src: teddySticker, cls: 'top-[5%] right-[1.5%] w-20 sm:w-28' },
+  { src: daisySticker, cls: 'top-[42%] left-[2%] w-16 sm:w-24' },
+  { src: cdPlushSticker, cls: 'top-[48%] right-[1.5%] w-16 sm:w-24' },
+  { src: bunnySticker, cls: 'bottom-[6%] left-[2%] w-20 sm:w-28' },
+  { src: heartSticker, cls: 'bottom-[8%] right-[3%] w-16 sm:w-24' },
+  { src: '/stickers/strawberry.png', cls: 'bottom-[24%] right-[2%] w-14 sm:w-20' },
+]
 const STICKERS = ['bunny', 'teddy', 'daisy', 'cd', 'mp3', 'camera', 'heart', 'star', 'cloud']
 
-const STICKER_SPOTS = [
-  'top-[4%] left-[3%] w-24 sm:w-32',
-  'top-[16%] right-[3%] w-20 sm:w-28',
-  'top-[40%] left-[2%] w-16 sm:w-24',
-  'top-[36%] right-[2%] w-16 sm:w-24',
-  'bottom-[18%] left-[3%] w-16 sm:w-24',
-  'bottom-[22%] right-[3%] w-20 sm:w-28',
-  'bottom-[4%] left-[11%] w-14 sm:w-20',
-  'bottom-[5%] right-[12%] w-14 sm:w-20',
-  'top-[6%] left-[42%] w-14 sm:w-20',
-]
 
 export default function Background() {
   const canvasRef = useRef(null)
@@ -89,13 +92,13 @@ export default function Background() {
       <div className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_42%,rgba(255,255,255,0.25),transparent_55%)]" />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10" />
 
-      {profileConfig.stickers.map((src, i) => (
+      {DEMO_STICKERS.map(({ src, cls }, i) => (
         <motion.img
           key={src}
           src={src}
           alt=""
           aria-hidden
-          className={`pointer-events-none fixed z-0 hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.45)] min-[560px]:block ${STICKER_SPOTS[i]}`}
+          className={`pointer-events-none fixed z-0 hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)] min-[560px]:block ${cls}`}
           animate={{ y: [0, -5, 0], rotate: i % 2 ? 2 : -2 }}
           transition={{ duration: 5 + i * 0.6, repeat: Infinity, ease: 'easeInOut' }}
         />
