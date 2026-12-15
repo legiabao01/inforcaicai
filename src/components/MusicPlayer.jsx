@@ -50,7 +50,7 @@ export default function MusicPlayer({ entered }) {
             e.target.setVolume(80)
             if (interactedRef.current) e.target.unMute?.()
             else e.target.mute?.()
-            e.target.playVideo()
+            if (enteredRef.current) e.target.playVideo()
           },
           onStateChange: (e) => {
             setPlaying(e.data === window.YT.PlayerState.PLAYING)
