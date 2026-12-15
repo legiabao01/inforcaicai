@@ -15,6 +15,7 @@ export default function MusicPlayer({ entered }) {
   const hostRef = useRef(null)
   const seekingRef = useRef(false)
   const enteredRef = useRef(false)
+  const interactedRef = useRef(false)
   const [current, setCurrent] = useState(0)
   const [labels, setLabels] = useState(TRACKS)
   const [playing, setPlaying] = useState(false)
@@ -46,8 +47,9 @@ export default function MusicPlayer({ entered }) {
         playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: window.location.origin },
         events: {
           onReady: (e) => {
-            e.target.mute?.()
             e.target.setVolume(80)
+            if (interactedRef.current) e.target.unMute?.()
+            else e.target.mute?.()
             e.target.playVideo()
           },
           onStateChange: (e) => {
@@ -93,18 +95,32 @@ export default function MusicPlayer({ entered }) {
   useEffect(() => {
     enteredRef.current = entered
     if (!entered) return
+    let timer
     const unmute = () => {
-      const p = playerRef.current
-      if (p?.playVideo) {
-        p.unMute?.()
-        p.setVolume?.(80)
-        p.playVideo()
-        setAudible(true)
-      }
+      interactedRef.current = true
+      let tries = 0
+      clearInterval(timer)
+      timer = setInterval(() => {
+        const p = playerRef.current
+        tries += 1
+        if (p?.playVideo) {
+          p.unMute?.()
+          p.setVolume?.(80)
+          p.playVideo()
+          if (p.isMuted && !p.isMuted()) {
+            setAudible(true)
+            clearInterval(timer)
+          }
+        }
+        if (tries > 20) clearInterval(timer)
+      }, 300)
     }
     const events = ['pointerdown', 'touchstart', 'keydown']
-    events.forEach((ev) => window.addEventListener(ev, unmute, { once: true }))
-    return () => events.forEach((ev) => window.removeEventListener(ev, unmute))
+    events.forEach((ev) => window.addEventListener(ev, unmute))
+    return () => {
+      clearInterval(timer)
+      events.forEach((ev) => window.removeEventListener(ev, unmute))
+    }
   }, [entered])
 
   // Cập nhật thanh tiến trình
@@ -223,7 +239,10 @@ export default function MusicPlayer({ entered }) {
             style={{ '--fill': `${volume}%` }}
             onChange={(e) => {
               setVolume(Number(e.target.value))
+              interactedRef.current = true
+              playerRef.current?.unMute?.()
               playerRef.current?.setVolume(Number(e.target.value))
+              setAudible(true)
             }}
           />
         </div>
