@@ -18,6 +18,25 @@ const DEMO_STICKERS = [
 const STICKERS = ['bunny', 'teddy', 'daisy', 'cd', 'mp3', 'camera', 'heart', 'star', 'cloud']
 
 
+function Sticker({ src, cls, i, sx, sy }) {
+  const depth = 10 + (i % 4) * 7
+  const x = useTransform(sx, (v) => v * depth)
+  const y = useTransform(sy, (v) => v * depth * 0.7)
+  return (
+    <motion.div style={{ x, y }} className={`pointer-events-none absolute hidden min-[560px]:block ${cls}`}>
+      <motion.img
+        src={src}
+        alt=""
+        aria-hidden
+        draggable={false}
+        className="w-full drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)]"
+        animate={{ y: [0, -11, 0], rotate: [i % 2 ? 3 : -3, i % 2 ? -3 : 3, i % 2 ? 3 : -3] }}
+        transition={{ duration: 3.8 + i * 0.45, repeat: Infinity, ease: 'easeInOut' }}
+      />
+    </motion.div>
+  )
+}
+
 export default function Background() {
   const canvasRef = useRef(null)
   const mx = useMotionValue(0)
@@ -94,16 +113,7 @@ export default function Background() {
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {DEMO_STICKERS.map(({ src, cls }, i) => (
-        <motion.img
-          key={src}
-          src={src}
-          alt=""
-          aria-hidden
-          draggable={false}
-          className={`pointer-events-none absolute hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)] min-[560px]:block ${cls}`}
-          animate={{ y: [0, -5, 0], rotate: i % 2 ? 2 : -2 }}
-          transition={{ duration: 5 + i * 0.6, repeat: Infinity, ease: 'easeInOut' }}
-        />
+        <Sticker key={src} src={src} cls={cls} i={i} sx={sx} sy={sy} />
       ))}
       </div>
     </>
