@@ -3,6 +3,8 @@
 //  Ảnh để trong thư mục public/ rồi ghi tên file tại đây.
 // ============================================================
 
+import { bunnySticker, teddySticker, daisySticker, heartSticker } from './stickers.js'
+
 export const profileConfig = {
   // --- Thông tin chính ---
   displayName: 'Gia Bảo',
@@ -16,8 +18,8 @@ export const profileConfig = {
   // Sticker bay quanh nền (ILLIT Magnetic vibe)
   stickers: [
     '/stickers/pig.png', '/stickers/illit-heart.png', '/stickers/bow.png',
-    '/stickers/strawberry.png', '/plush/bunny.png', '/plush/teddy.png',
-    '/stickers/unicorn.png', '/plush/daisy.png', '/plush/heart.png',
+    '/stickers/strawberry.png', bunnySticker, teddySticker,
+    '/stickers/unicorn.png', daisySticker, heartSticker,
   ],
 
   // Bộ đếm lượt xem (Abacus API, đổi namespace nếu muốn đếm lại từ đầu)
