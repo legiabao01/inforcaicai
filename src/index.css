@@ -62,3 +62,5 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; }
 }
+
+img { -webkit-user-drag: none; user-select: none; }

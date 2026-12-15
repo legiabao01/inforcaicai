@@ -98,6 +98,7 @@ export default function Background() {
           src={src}
           alt=""
           aria-hidden
+          draggable={false}
           className={`pointer-events-none fixed z-0 hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)] min-[560px]:block ${cls}`}
           animate={{ y: [0, -5, 0], rotate: i % 2 ? 2 : -2 }}
           transition={{ duration: 5 + i * 0.6, repeat: Infinity, ease: 'easeInOut' }}
