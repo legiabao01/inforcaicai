@@ -115,6 +115,7 @@ export default function MusicPlayer({ entered }) {
         if (tries > 20) clearInterval(timer)
       }, 300)
     }
+    unmute()
     const events = ['pointerdown', 'touchstart', 'keydown']
     events.forEach((ev) => window.addEventListener(ev, unmute))
     return () => {
