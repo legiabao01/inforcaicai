@@ -44,7 +44,7 @@ export default function MusicPlayer({ entered }) {
       playerRef.current = new window.YT.Player(hostRef.current, {
         videoId: TRACKS[0].id,
         width: 240, height: 135,
-        playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: window.location.origin },
+        playerVars: { autoplay: 0, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: window.location.origin },
         events: {
           onReady: (e) => {
             e.target.setVolume(80)
