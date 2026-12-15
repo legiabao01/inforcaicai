@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { profileConfig } from '../data/profileConfig.js'
-import { teddySticker, daisySticker, unicornSticker, starSticker, cdPlushSticker, bunnySticker, heartSticker } from '../data/stickers.js'
+import { teddySticker, daisySticker, unicornSticker, starSticker, cdPlushSticker, cameraSticker, mp3Sticker } from '../data/stickers.js'
 
 const DEMO_STICKERS = [
   { src: '/stickers/pig.png', cls: 'top-6 left-[3%] w-24 sm:w-32 rounded-full border-4 border-pink-300 shadow-[0_10px_24px_rgba(255,143,192,0.5)]' },
@@ -11,9 +11,10 @@ const DEMO_STICKERS = [
   { src: teddySticker, cls: 'top-24 right-[1.5%] w-20 sm:w-28' },
   { src: daisySticker, cls: 'top-[430px] left-[2%] w-16 sm:w-24' },
   { src: cdPlushSticker, cls: 'top-[520px] right-[1.5%] w-16 sm:w-24' },
-  { src: bunnySticker, cls: 'bottom-16 left-[2%] w-20 sm:w-28' },
-  { src: heartSticker, cls: 'bottom-20 right-[3%] w-16 sm:w-24' },
-  { src: '/stickers/strawberry.png', cls: 'bottom-[320px] right-[2%] w-14 sm:w-20' },
+  { src: cameraSticker, cls: 'bottom-[300px] left-[2%] w-16 sm:w-24' },
+  { src: mp3Sticker, cls: 'bottom-[300px] right-[2%] w-14 sm:w-20' },
+  { src: '/stickers/illit-heart.png', cls: 'bottom-8 left-[2%] w-20 sm:w-28 opacity-90' },
+  { src: '/stickers/strawberry.png', cls: 'bottom-10 right-[2%] w-16 sm:w-24' },
 ]
 const STICKERS = ['bunny', 'teddy', 'daisy', 'cd', 'mp3', 'camera', 'heart', 'star', 'cloud']
 
