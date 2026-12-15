@@ -92,6 +92,7 @@ export default function Background() {
       <div className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_42%,rgba(255,255,255,0.25),transparent_55%)]" />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10" />
 
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {DEMO_STICKERS.map(({ src, cls }, i) => (
         <motion.img
           key={src}
@@ -99,11 +100,12 @@ export default function Background() {
           alt=""
           aria-hidden
           draggable={false}
-          className={`pointer-events-none fixed z-0 hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)] min-[560px]:block ${cls}`}
+          className={`pointer-events-none absolute hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)] min-[560px]:block ${cls}`}
           animate={{ y: [0, -5, 0], rotate: i % 2 ? 2 : -2 }}
           transition={{ duration: 5 + i * 0.6, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
+      </div>
     </>
   )
 }
