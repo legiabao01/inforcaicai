@@ -4,16 +4,16 @@ import { profileConfig } from '../data/profileConfig.js'
 import { teddySticker, daisySticker, unicornSticker, starSticker, cdPlushSticker, bunnySticker, heartSticker } from '../data/stickers.js'
 
 const DEMO_STICKERS = [
-  { src: '/stickers/pig.png', cls: 'top-[3%] left-[3%] w-24 sm:w-32 rounded-full border-4 border-pink-300 shadow-[0_10px_24px_rgba(255,143,192,0.5)]' },
-  { src: '/stickers/bow.png', cls: 'top-[5%] left-[13%] w-20 sm:w-28' },
-  { src: starSticker, cls: 'top-[6%] right-[19%] w-12 sm:w-16' },
-  { src: unicornSticker, cls: 'top-[2%] right-[7%] w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]' },
-  { src: teddySticker, cls: 'top-[5%] right-[1.5%] w-20 sm:w-28' },
-  { src: daisySticker, cls: 'top-[42%] left-[2%] w-16 sm:w-24' },
-  { src: cdPlushSticker, cls: 'top-[48%] right-[1.5%] w-16 sm:w-24' },
-  { src: bunnySticker, cls: 'bottom-[6%] left-[2%] w-20 sm:w-28' },
-  { src: heartSticker, cls: 'bottom-[8%] right-[3%] w-16 sm:w-24' },
-  { src: '/stickers/strawberry.png', cls: 'bottom-[24%] right-[2%] w-14 sm:w-20' },
+  { src: '/stickers/pig.png', cls: 'top-6 left-[3%] w-24 sm:w-32 rounded-full border-4 border-pink-300 shadow-[0_10px_24px_rgba(255,143,192,0.5)]' },
+  { src: '/stickers/bow.png', cls: 'top-10 left-[13%] w-20 sm:w-28' },
+  { src: starSticker, cls: 'top-14 right-[19%] w-12 sm:w-16' },
+  { src: unicornSticker, cls: 'top-4 right-[7%] w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]' },
+  { src: teddySticker, cls: 'top-10 right-[1.5%] w-20 sm:w-28' },
+  { src: daisySticker, cls: 'top-[430px] left-[2%] w-16 sm:w-24' },
+  { src: cdPlushSticker, cls: 'top-[520px] right-[1.5%] w-16 sm:w-24' },
+  { src: bunnySticker, cls: 'bottom-16 left-[2%] w-20 sm:w-28' },
+  { src: heartSticker, cls: 'bottom-20 right-[3%] w-16 sm:w-24' },
+  { src: '/stickers/strawberry.png', cls: 'bottom-[320px] right-[2%] w-14 sm:w-20' },
 ]
 const STICKERS = ['bunny', 'teddy', 'daisy', 'cd', 'mp3', 'camera', 'heart', 'star', 'cloud']
 
