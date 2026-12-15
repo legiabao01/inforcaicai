@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import Background from './components/Background.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
 import ProfileCard from './components/ProfileCard.jsx'
@@ -7,7 +7,7 @@ import ViewCounter from './components/ViewCounter.jsx'
 import { profileConfig } from './data/profileConfig.js'
 
 export default function App() {
-  const [entered] = useState(true)
+  const [entered, setEntered] = useState(false)
 
   return (
     <div className="relative min-h-dvh">
