@@ -24,7 +24,7 @@ const TILE_BADGE = { instagram: '♡', facebook: '★', threads: '✦' }
 export default function SocialLinks() {
   return (
     <>
-    <nav aria-label="social links" className="mt-5 grid grid-cols-3 gap-2.5">
+    <nav aria-label="social links" className="mt-5 grid grid-cols-3 gap-2 sm:gap-2.5">
       {profileConfig.socials
         .filter((s) => s.url)
         .map((s, i) => (
@@ -42,7 +42,7 @@ export default function SocialLinks() {
             whileTap={{ scale: 0.92 }}
             className={`flex flex-col items-center gap-1 rounded-[19px] border-[2.5px] border-ink bg-white px-2 py-3 text-ink shadow-[3.5px_3.5px_0_#111827] transition-colors hover:bg-baby/40`}
           >
-            <span className={`relative grid h-12 w-12 place-items-center rounded-[16px] border-2 border-ink text-white shadow-[2.5px_2.5px_0_#111827] ${TILE_BG[s.id] || 'bg-baby'}`}>
+            <span className={`relative grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-[16px] border-2 border-ink text-white shadow-[2.5px_2.5px_0_#111827] ${TILE_BG[s.id] || 'bg-baby'}`}>
               <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden>
                 {ICONS[s.id]}
               </svg>
@@ -50,7 +50,7 @@ export default function SocialLinks() {
                 {TILE_BADGE[s.id]}
               </span>
             </span>
-            <span className="text-[13px] leading-tight font-bold">{s.label}</span>
+            <span className="text-[12px] leading-tight font-bold sm:text-[13px]">{s.label}</span>
             <span className="max-w-full truncate text-[11px] leading-tight opacity-60">
               {s.id === 'facebook' ? 'Lê Gia Bảo' : '@_embow.10'}
             </span>

@@ -143,7 +143,7 @@ export default function MusicPlayer({ entered }) {
   const longTitle = `${track.title} — ${track.artist}`.length > 30
 
   return (
-    <section aria-label="music player" className="mt-6 rounded-3xl border-[2.5px] border-ink bg-white/85 p-4 text-left shadow-[4px_4px_0_#111827]">
+    <section aria-label="music player" className="mt-5 rounded-3xl border-[2.5px] border-ink bg-white/85 p-3.5 sm:mt-6 sm:p-4 text-left shadow-[4px_4px_0_#111827]">
       <div ref={hostRef} className="pointer-events-none fixed right-0 bottom-0 -z-10 h-[135px] w-[240px] opacity-[0.01]" aria-hidden />
 
       {!audible && (
@@ -152,11 +152,11 @@ export default function MusicPlayer({ entered }) {
         </div>
       )}
       <div className="flex items-center gap-3.5">
-        <div className="relative h-16 w-16 flex-none">
+        <div className="relative h-14 w-14 flex-none sm:h-16 sm:w-16">
           <img
             src={current === 0 ? '/cd.png' : thumb(track.id)}
             alt=""
-            className={`h-16 w-16 rounded-full border-[2.5px] border-ink object-cover shadow-[3px_3px_0_#111827] ${playing ? 'spin-disc' : ''}`}
+            className={`h-14 w-14 rounded-full sm:h-16 sm:w-16 border-[2.5px] border-ink object-cover shadow-[3px_3px_0_#111827] ${playing ? 'spin-disc' : ''}`}
           />
           <span className="absolute top-1/2 left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-white" />
         </div>
@@ -164,7 +164,7 @@ export default function MusicPlayer({ entered }) {
           <div className="flex items-center gap-1 text-[10.5px] font-bold tracking-[2px] text-baby-deep uppercase">
             <Music2 size={12} strokeWidth={2.6} /> now playing
           </div>
-          <div className="overflow-hidden font-display text-[17px] leading-snug font-semibold">
+          <div className="overflow-hidden font-display text-[15px] sm:text-[17px] leading-snug font-semibold">
             <span className={longTitle ? 'marquee-track' : 'block truncate'}>
               {track.title}
               {longTitle && <span className="opacity-50"> — {track.artist} ♡ {track.title} — {track.artist}</span>}

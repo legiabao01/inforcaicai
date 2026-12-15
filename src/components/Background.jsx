@@ -4,27 +4,27 @@ import { profileConfig } from '../data/profileConfig.js'
 import { teddySticker, daisySticker, unicornSticker, starSticker, cdPlushSticker, cameraSticker, mp3Sticker } from '../data/stickers.js'
 
 const DEMO_STICKERS = [
-  { src: '/stickers/pig.png', cls: 'top-6 left-[3%] w-24 sm:w-32', round: true },
+  { src: '/stickers/pig.png', cls: 'top-4 left-2 min-[560px]:top-6 min-[560px]:left-[3%] min-[560px]:w-24 sm:w-32', round: true, mobile: true },
   { src: '/stickers/bow.png', cls: 'top-10 left-[13%] w-20 sm:w-28' },
   { src: starSticker, cls: 'top-14 right-[19%] w-12 sm:w-16' },
-  { src: unicornSticker, cls: 'top-4 right-[7%] w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]' },
+  { src: unicornSticker, cls: 'top-3 right-2 min-[560px]:top-4 min-[560px]:right-[7%] min-[560px]:w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]', mobile: true },
   { src: teddySticker, cls: 'top-24 right-[1.5%] w-20 sm:w-28' },
   { src: daisySticker, cls: 'top-[430px] left-[2%] w-16 sm:w-24' },
   { src: cdPlushSticker, cls: 'top-[520px] right-[1.5%] w-16 sm:w-24' },
   { src: cameraSticker, cls: 'bottom-[300px] left-[2%] w-16 sm:w-24' },
   { src: mp3Sticker, cls: 'bottom-[300px] right-[2%] w-14 sm:w-20' },
   { src: '/stickers/illit-heart.png', cls: 'bottom-8 left-[2%] w-20 sm:w-28 opacity-90' },
-  { src: '/stickers/strawberry.png', cls: 'bottom-10 right-[2%] w-16 sm:w-24' },
+  { src: '/stickers/strawberry.png', cls: 'bottom-6 right-2 min-[560px]:bottom-10 min-[560px]:right-[2%] min-[560px]:w-16 sm:w-24', mobile: true },
 ]
 const STICKERS = ['bunny', 'teddy', 'daisy', 'cd', 'mp3', 'camera', 'heart', 'star', 'cloud']
 
 
-function Sticker({ src, cls, round, i, sx, sy }) {
+function Sticker({ src, cls, round, mobile, i, sx, sy }) {
   const depth = 10 + (i % 4) * 7
   const x = useTransform(sx, (v) => v * depth)
   const y = useTransform(sy, (v) => v * depth * 0.7)
   return (
-    <motion.div style={{ x, y }} className={`pointer-events-none absolute hidden min-[560px]:block ${cls}`}>
+    <motion.div style={{ x, y }} className={`pointer-events-none absolute ${mobile ? 'block w-16 opacity-90 min-[560px]:opacity-100' : 'hidden min-[560px]:block'} ${cls}`}>
       <motion.img
         src={src}
         alt=""
@@ -113,8 +113,8 @@ export default function Background() {
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10" />
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      {DEMO_STICKERS.map(({ src, cls, round }, i) => (
-        <Sticker key={src} src={src} cls={cls} round={round} i={i} sx={sx} sy={sy} />
+      {DEMO_STICKERS.map(({ src, cls, round, mobile }, i) => (
+        <Sticker key={src} src={src} cls={cls} round={round} mobile={mobile} i={i} sx={sx} sy={sy} />
       ))}
       </div>
     </>

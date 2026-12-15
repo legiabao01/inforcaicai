@@ -30,7 +30,7 @@ export default function ViewCounter() {
       initial={{ opacity: 0, y: -16, rotate: 4 }}
       animate={{ opacity: 1, y: 0, rotate: 2 }}
       transition={{ delay: 0.4, type: 'spring', stiffness: 240, damping: 15 }}
-      className="fixed top-4 right-4 z-30 flex items-center gap-1.5 rounded-full border-2 border-ink bg-white/90 px-3 py-1.5 text-[13px] font-bold shadow-[3px_3px_0_#111827] backdrop-blur"
+      className="fixed top-3 right-3 sm:top-4 sm:right-4 z-30 flex items-center gap-1.5 rounded-full border-2 border-ink bg-white/90 px-2.5 py-1 text-[12px] sm:px-3 sm:py-1.5 sm:text-[13px] font-bold shadow-[3px_3px_0_#111827] backdrop-blur"
       title="lượt xem trang"
     >
       <Eye size={16} strokeWidth={2.6} className="text-baby-deep" />

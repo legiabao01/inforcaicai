@@ -30,14 +30,14 @@ export default function ProfileCard({ entered }) {
       animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 120, damping: 16, delay: 0.1 }}
       whileHover={{ rotate: 0.4 }}
-      className="relative w-full max-w-[920px] px-4 pt-6 pb-4 text-center sm:px-6"
+      className="relative w-full max-w-[920px] px-1 pt-5 pb-4 text-center sm:px-6 sm:pt-6"
     >
 
       <motion.div
         initial={{ scale: 0, rotate: -14 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ delay: 0.3, type: 'spring', stiffness: 220, damping: 14 }}
-        className="relative mx-auto h-[124px] w-[124px] rounded-full border-[3px] border-dashed border-pink-400 p-1.5"
+        className="relative mx-auto h-[104px] w-[104px] sm:h-[124px] sm:w-[124px] rounded-full border-[3px] border-dashed border-pink-400 p-1.5"
       >
         <img
           src={profileConfig.avatar}
@@ -50,7 +50,7 @@ export default function ProfileCard({ entered }) {
         />
       </motion.div>
 
-      <h1 className="mt-3.5 font-display text-[42px] leading-none font-bold tracking-wide text-ink">
+      <h1 className="mt-3.5 font-display text-[34px] sm:text-[42px] leading-none font-bold tracking-wide text-ink">
         {profileConfig.displayName} <span className="text-pastel-pink [-webkit-text-stroke:1.5px_#111827]">♡</span>
       </h1>
       <div className="mt-2 inline-block rounded-full bg-ink px-4 py-1 text-[15px] font-bold text-white shadow-[2.5px_2.5px_0_#ff8fc0]">{profileConfig.username}</div>
