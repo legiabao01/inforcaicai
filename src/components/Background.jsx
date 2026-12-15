@@ -8,7 +8,7 @@ const DEMO_STICKERS = [
   { src: '/stickers/bow.png', cls: 'top-10 left-[13%] w-20 sm:w-28' },
   { src: starSticker, cls: 'top-14 right-[19%] w-12 sm:w-16' },
   { src: unicornSticker, cls: 'top-4 right-[7%] w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]' },
-  { src: teddySticker, cls: 'top-10 right-[1.5%] w-20 sm:w-28' },
+  { src: teddySticker, cls: 'top-24 right-[1.5%] w-20 sm:w-28' },
   { src: daisySticker, cls: 'top-[430px] left-[2%] w-16 sm:w-24' },
   { src: cdPlushSticker, cls: 'top-[520px] right-[1.5%] w-16 sm:w-24' },
   { src: bunnySticker, cls: 'bottom-16 left-[2%] w-20 sm:w-28' },
