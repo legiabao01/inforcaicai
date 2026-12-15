@@ -96,8 +96,8 @@ export default function Background() {
           alt=""
           aria-hidden
           className={`pointer-events-none fixed z-0 hidden drop-shadow-[0_10px_18px_rgba(255,143,192,0.45)] min-[560px]:block ${STICKER_SPOTS[i]}`}
-          animate={{ y: [0, -12, 0], rotate: [i % 2 ? 3 : -3, i % 2 ? -3 : 3, i % 2 ? 3 : -3] }}
-          transition={{ duration: 3.6 + i * 0.5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{ y: [0, -5, 0], rotate: i % 2 ? 2 : -2 }}
+          transition={{ duration: 5 + i * 0.6, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
     </>
