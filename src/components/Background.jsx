@@ -4,7 +4,7 @@ import { profileConfig } from '../data/profileConfig.js'
 import { teddySticker, daisySticker, unicornSticker, starSticker, cdPlushSticker, cameraSticker, mp3Sticker } from '../data/stickers.js'
 
 const DEMO_STICKERS = [
-  { src: '/stickers/pig.png', cls: 'top-6 left-[3%] w-24 sm:w-32 rounded-full border-4 border-pink-300 shadow-[0_10px_24px_rgba(255,143,192,0.5)]' },
+  { src: '/stickers/pig.png', cls: 'top-6 left-[3%] w-24 sm:w-32', round: true },
   { src: '/stickers/bow.png', cls: 'top-10 left-[13%] w-20 sm:w-28' },
   { src: starSticker, cls: 'top-14 right-[19%] w-12 sm:w-16' },
   { src: unicornSticker, cls: 'top-4 right-[7%] w-24 sm:w-36 drop-shadow-[0_0_14px_rgba(255,110,185,0.8)]' },
@@ -19,7 +19,7 @@ const DEMO_STICKERS = [
 const STICKERS = ['bunny', 'teddy', 'daisy', 'cd', 'mp3', 'camera', 'heart', 'star', 'cloud']
 
 
-function Sticker({ src, cls, i, sx, sy }) {
+function Sticker({ src, cls, round, i, sx, sy }) {
   const depth = 10 + (i % 4) * 7
   const x = useTransform(sx, (v) => v * depth)
   const y = useTransform(sy, (v) => v * depth * 0.7)
@@ -30,7 +30,7 @@ function Sticker({ src, cls, i, sx, sy }) {
         alt=""
         aria-hidden
         draggable={false}
-        className="w-full drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)]"
+        className={`w-full drop-shadow-[0_10px_18px_rgba(255,143,192,0.35)] ${round ? 'aspect-square rounded-full border-4 border-pink-300 object-cover shadow-[0_10px_24px_rgba(255,143,192,0.5)]' : ''}`}
         animate={{ y: [0, -11, 0], rotate: [i % 2 ? 3 : -3, i % 2 ? -3 : 3, i % 2 ? 3 : -3] }}
         transition={{ duration: 3.8 + i * 0.45, repeat: Infinity, ease: 'easeInOut' }}
       />
@@ -113,8 +113,8 @@ export default function Background() {
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10" />
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      {DEMO_STICKERS.map(({ src, cls }, i) => (
-        <Sticker key={src} src={src} cls={cls} i={i} sx={sx} sy={sy} />
+      {DEMO_STICKERS.map(({ src, cls, round }, i) => (
+        <Sticker key={src} src={src} cls={cls} round={round} i={i} sx={sx} sy={sy} />
       ))}
       </div>
     </>
