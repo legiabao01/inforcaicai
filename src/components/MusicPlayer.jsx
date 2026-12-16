@@ -254,12 +254,12 @@ export default function MusicPlayer({ entered }) {
           <button
             key={t.id}
             onClick={() => loadTrack(i)}
-            className={`flex items-center gap-2.5 rounded-2xl border-2 px-2.5 py-1.5 text-left text-[13px] font-semibold transition ${
+            className={`flex w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-2xl border-2 px-2.5 py-1.5 text-left text-[13px] font-semibold transition ${
               i === current ? 'border-ink bg-baby/60' : 'border-transparent bg-ink/[0.045] hover:bg-baby/35'
             }`}
           >
             <img src={thumb(t.id)} alt="" className="h-8 w-8 flex-none rounded-[9px] border-2 border-ink object-cover" />
-            <span className="truncate">
+            <span className="min-w-0 flex-1 truncate">
               {String(i + 1).padStart(2, '0')} · {t.title} — {t.artist}
             </span>
             {i === current && playing && <span className="ml-auto flex-none text-baby-deep">♪</span>}
